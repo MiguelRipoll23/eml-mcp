@@ -9,9 +9,25 @@ import { handleComposeEmail, handleUpdateEmail } from '../tools/email-tools.js';
 import type { SearchFilters, EmailFolder } from '../types/email.types.js';
 import { DATA_PATH_ARG, resolveEmailDirectory, buildServices } from './shared.js';
 
-function splitCsv(value: string | undefined): string[] | undefined {
+export function splitCsv(value: string | undefined): string[] | undefined {
   if (!value) return undefined;
-  const parts = value.split(',').map(s => s.trim()).filter(Boolean);
+  const parts: string[] = [];
+  let current = '';
+  let inQuotes = false;
+  for (const char of value) {
+    if (char === '"') {
+      inQuotes = !inQuotes;
+      current += char;
+    } else if (char === ',' && !inQuotes) {
+      const trimmed = current.trim();
+      if (trimmed) parts.push(trimmed);
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  const trimmed = current.trim();
+  if (trimmed) parts.push(trimmed);
   return parts.length > 0 ? parts : undefined;
 }
 

@@ -12,7 +12,7 @@ import { registerEmailTools } from './tools/email-tools.js';
 import { registerAttachmentTools } from './tools/attachment-tools.js';
 import { registerIndexTools } from './tools/index-tools.js';
 import { getEmlPaths } from './constants/paths.js';
-import { saveConfig } from './tui/services/config-store.js';
+import { saveConfig } from './services/config-store.js';
 import type { Services } from './types/service.types.js';
 import type { EmailFolder } from './types/email.types.js';
 

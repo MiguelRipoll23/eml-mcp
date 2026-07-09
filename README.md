@@ -2,7 +2,7 @@
 
 MCP server for managing email archives stored as `.eml` files. Designed to work alongside a pair of Power Automate flows that automatically export Outlook emails to OneDrive as `.eml` files, giving AI assistants full read and write access to your inbox, sent items, and drafts through a structured set of tools.
 
-Comes with a terminal dashboard (`eml`) and a CLI (`eml-cli`) for standalone use outside of an AI assistant.
+Comes with a CLI (`eml`) for standalone use outside of an AI assistant.
 
 ## Requirements
 
@@ -140,20 +140,10 @@ eml-mcp will tag these emails as `outbox`.
 | `search_attachments` | Find emails containing attachments by filename, type, or keyword |
 | `refresh_index` | Incrementally sync the index with disk state (add new, remove deleted, update changed) |
 
-## Terminal Dashboard (TUI)
-
-```bash
-eml [--data-path=<path>]
-```
-
-Opens an interactive terminal dashboard that watches your email index and runs configured workflows automatically. Panels show active workflows and a live activity log.
-
-The `--data-path` flag sets the base data directory (default: `~/.eml`). The MCP server must have been started at least once to create the config file — or pass the email directory explicitly via `--data-path`.
-
 ## CLI
 
 ```bash
-eml-cli <command> [<email-directory>] [--data-path=<path>]
+eml <command> [<email-directory>] [--data-path=<path>]
 ```
 
 | Command | Description |
@@ -174,13 +164,13 @@ The email directory argument is optional if the MCP server has run at least once
 
 ```bash
 # Refresh the index
-eml-cli refresh_index
+eml refresh_index
 
 # Check for duplicates or missing files
-eml-cli stats
+eml stats
 
 # Use a custom data directory
-eml-cli stats --data-path=/custom/path
+eml stats --data-path=/custom/path
 ```
 
 ---
@@ -189,7 +179,7 @@ eml-cli stats --data-path=/custom/path
 
 ```bash
 npm install
-npm run build   # compiles TypeScript and re-links the eml/eml-cli/eml-mcp bins
+npm run build   # compiles TypeScript and re-links the eml/eml-mcp bins
 ```
 
 Register the local build in Claude Code:

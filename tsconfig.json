@@ -10,9 +10,7 @@
     "skipLibCheck": true,
     "declaration": true,
     "declarationMap": true,
-    "sourceMap": true,
-    "jsx": "react-jsx",
-    "jsxImportSource": "react"
+    "sourceMap": true
   },
   "include": ["src"]
 }

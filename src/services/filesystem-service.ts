@@ -54,6 +54,15 @@ export class FilesystemService {
   }
 
   async openWithDefaultApp(filePath: string): Promise<void> {
+    if (process.platform === 'win32') {
+      const { execFile } = await import('child_process');
+      await new Promise<void>((resolve, reject) => {
+        execFile('cmd', ['/c', 'start', '', filePath], (err) => {
+          if (err) reject(err); else resolve();
+        });
+      });
+      return;
+    }
     await open(filePath);
   }
 }

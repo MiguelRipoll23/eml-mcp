@@ -6,7 +6,7 @@ import { IndexService } from '../services/index-service.js';
 import { AttachmentService } from '../services/attachment-service.js';
 import { EmailComposer } from '../services/email-composer.js';
 import { getEmlPaths } from '../constants/paths.js';
-import { loadConfig } from '../tui/services/config-store.js';
+import { loadConfig } from '../services/config-store.js';
 import type { Services } from '../types/service.types.js';
 
 export const DATA_PATH_ARG = {
@@ -25,13 +25,6 @@ export function resolveEmailDirectory(directory: string | undefined, dataPath: s
     'No email directory specified and no saved config found.\n' +
     'Run the MCP server first (eml-mcp <email-directory>) or pass the directory explicitly.',
   );
-}
-
-export function writePromptFile(promptsDir: string, slug: string, content: string): void {
-  fs.mkdirSync(promptsDir, { recursive: true });
-  const promptPath = path.join(promptsDir, `${slug}.md`);
-  fs.writeFileSync(promptPath, content, 'utf-8');
-  process.stdout.write(`Prompt:  ${promptPath}\n`);
 }
 
 export function buildServices(

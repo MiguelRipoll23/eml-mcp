@@ -9,9 +9,7 @@
   "main": "dist/server.js",
   "bin": {
     "eml-mcp": "dist/server.js",
-    "eml-cli": "dist/cli.js",
-    "eml-tui": "dist/tui/index.js",
-    "eml": "dist/tui/index.js"
+    "eml": "dist/cli.js"
   },
   "files": [
     "dist"
@@ -20,7 +18,6 @@
     "build": "tsc && npm link",
     "dev": "tsx src/server.ts",
     "dev:cli": "tsx src/cli.ts",
-    "dev:tui": "tsx src/tui/index.tsx",
     "test": "vitest run",
     "test:watch": "vitest",
     "start": "node dist/server.js"
@@ -28,13 +25,9 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
     "citty": "^0.2.2",
-    "ink": "^7.0.6",
-    "ink-text-input": "^6.0.0",
     "mailparser": "^3.9.10",
     "nodemailer": "^9.0.0",
     "open": "^11.0.0",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
     "sql.js": "^1.12.0",
     "zod": "^4.4.3"
   },
@@ -42,7 +35,6 @@
     "@types/mailparser": "^3.4.4",
     "@types/node": "^22.0.0",
     "@types/nodemailer": "^8.0.1",
-    "@types/react": "^19.2.17",
     "@types/sql.js": "^1.4.9",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3",
