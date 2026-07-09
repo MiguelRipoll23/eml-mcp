@@ -1,17 +1,19 @@
 # Changelog
 
-## [Unreleased]
+## v3.0.0 - 2026-07-09
+
+### Breaking Changes
+- **Removed TUI**: the Ink-based terminal UI (`src/tui/`) and its React/Ink dependencies have been removed. The `eml` bin now points to `dist/cli.js`, and the `eml-tui` and `eml-cli` bins have been consolidated into a single `eml` command.
 
 ### Added
-- **`eml-cli email` subcommands**: `search`, `get`, `open`, `compose`, `update`, `delete` — full email operations from the CLI, mirroring the MCP server tools. `search` supports all filters (keyword, from, to, subject, date-from, date-to, has-attachments, folder, file-path, limit, sort). `compose` and `update` accept comma-separated `--to`, `--cc`, `--bcc`, `--attach`, and `--references` values.
-- **`eml-cli attachment` subcommands**: `search`, `extract`, `open` — find emails with attachments, extract one or all attachments to a directory, and open an attachment with the default application.
+- **`eml-cli email` subcommands**: `search`, `get`, `open`, `compose`, `update`, `delete` — full email operations from the CLI, mirroring the MCP server tools.
+- **`eml-cli attachment` subcommands**: `search`, `extract`, `open` — find emails with attachments, extract one or all attachments, and open with the default application.
 
 ### Changed
 - **`eml-cli disallowed-words` renamed to `eml filter`**: shorter, singular, consistent with `email` and `attachment` commands.
 - **Multi-keyword search**: `SearchFilters.keyword` renamed to `keywords: string[]` across MCP tools, CLI, and internal services.
-- **Workflow preamble uses CLI instead of MCP tools**: `buildPreamble` now instructs Claude to run `eml-cli email get "<filePath>"` for the email content and `eml-cli email search --keyword "..."` for related-email lookups. Full file path passed instead of basename.
+- **Workflow preamble uses CLI instead of MCP tools**: `buildPreamble` now uses `eml email get` and `eml email search` commands.
 - **CLI internal refactor**: shared helpers extracted to `src/cli/shared.ts`; email and attachment commands extracted to `src/cli/email-commands.ts`.
-- **Removed TUI**: the Ink-based terminal UI (`src/tui/`) and its React/Ink dependencies have been removed. The `eml` bin now points to `dist/cli.js`.
 
 ### Fixed
 - **`splitCsv` respects quoted display names**: addresses like `"LAST, FIRST" <email@domain>` no longer split on commas inside quoted strings.
