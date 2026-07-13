@@ -9,25 +9,7 @@ Comes with a CLI (`eml`) for standalone use outside of an AI assistant.
 - Node.js 20+
 - A OneDrive folder (synced locally) — `inbox/`, `outbox/`, and `drafts/` sub-directories are created automatically on first run
 
-## Installation
-
-```bash
-npm install -g eml-mcp
-```
-
-Or run directly with npx:
-
-```bash
-npx eml-mcp /path/to/emails --from=you@example.com
-```
-
-## MCP Server
-
-```bash
-eml-mcp <email-directory> [--from=<address>] [--data-path=<path>]
-```
-
-### Add to your MCP client
+## Add to your MCP client
 
 <details>
 <summary>Claude Code</summary>
