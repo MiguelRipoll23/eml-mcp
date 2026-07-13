@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- **`formatAddressText` trims display name before synthetic-name check**: a name with leading/trailing whitespace (e.g. `" john.doe@example.com "`) no longer slips past the check that discards a display name synthesised from the address itself.
+
 ## v3.0.0 - 2026-07-09
 
 ### Breaking Changes
