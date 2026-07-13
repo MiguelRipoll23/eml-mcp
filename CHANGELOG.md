@@ -1,5 +1,15 @@
 # Changelog
 
+## v3.0.1 - 2026-07-13
+
+## What's Changed
+* docs: mark v3.0.1 as unreleased in changelog by @MiguelRipoll23 in https://github.com/MiguelRipoll23/eml-mcp/pull/27
+* Bump version to v3.0.1 by @github-actions[bot] in https://github.com/MiguelRipoll23/eml-mcp/pull/28
+
+
+**Full Changelog**: https://github.com/MiguelRipoll23/eml-mcp/compare/v3.0.0...v3.0.1
+
+
 ## [Unreleased]
 
 ### Fixed
