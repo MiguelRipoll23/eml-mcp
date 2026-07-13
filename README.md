@@ -111,32 +111,11 @@ eml-mcp will tag these emails as `outbox`.
 eml <command> [<email-directory>] [--data-path=<path>]
 ```
 
-| Command | Description |
-|---|---|
-| `refresh_index` | Sync the index with disk (add new, remove deleted, update changed) |
-| `stats` | Show file counts on disk vs indexed per folder; flags duplicates |
-| `last-indexed` | Show when the index was last updated |
-
-The email directory argument is optional if the MCP server has run at least once (it saves the path to `~/.eml/config.json`).
-
 ### Options
 
 | Flag | Description |
 |---|---|
 | `--data-path=<path>` | Base data directory (default: `~/.eml`) |
-
-### Examples
-
-```bash
-# Refresh the index
-eml refresh_index
-
-# Check for duplicates or missing files
-eml stats
-
-# Use a custom data directory
-eml stats --data-path=/custom/path
-```
 
 ---
 
